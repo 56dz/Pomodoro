@@ -1,0 +1,25 @@
+{
+  "pages": {
+    "index": "pages/index/index.js",
+    "desktop": "pages/desktop/desktop.js",
+    "manager": "pages/manager/manager.js"
+  },
+  "props": {
+    "supportUnInstall": true,
+    "page_rotation_sku": {
+      "y16": {
+        "index": 270,
+        "desktop": 270,
+        "manager": 270
+      }
+    }
+  },
+  "options": {
+    "style": {
+      "lessPaths": [
+        "styles"
+      ]
+    },
+    "alias": {}
+  }
+}

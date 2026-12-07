@@ -1,0 +1,29 @@
+# Falcon 构建产物（由 aiot-vue-cli 生成）
+.falcon_/
+.falcon_tmp/
+*.amr
+
+# native 编译产物与本地缓存
+libs/*.so
+zig-cache/
+*.o
+*.a
+*.d
+
+# 设备导入库与交叉编译 SDK（本地 env/SDK 准备）
+native/stubs-aarch64/
+native/iot-miniapp-sdk/
+
+# 依赖
+node_modules/
+
+# 临时与系统文件
+.tmp/
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+__pycache__/
+*.pyc
+.vscode/
+.idea/

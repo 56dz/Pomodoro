@@ -1,0 +1,27 @@
+{
+  "name": "pomodoro-app",
+  "appName": "番茄钟",
+  "appid": "8002026120600001",
+  "version": "1.0.0",
+  "icon": "app_icon.png",
+  "description": "番茄钟（有道 X6 Pro）：专注计时 / 白名单应用隐藏 / 密码锁",
+  "quickjs": {
+    "version": "20200705",
+    "bigNum": false
+  },
+  "single-js-bundle": false,
+  "scripts": {
+    "build": "../env/node18/node-v18.20.8-win-x64/node.exe ../env/node_modules/aiot-vue-cli/src/cli.js -q -p",
+    "native": "powershell -NoProfile -ExecutionPolicy Bypass -File native/build.ps1"
+  },
+  "keywords": [
+    "youdao",
+    "dictionary-pen",
+    "falcon",
+    "miniapp",
+    "pomodoro"
+  ],
+  "dependencies": {
+    "falcon-ui": "1.0.3"
+  }
+}

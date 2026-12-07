@@ -1,0 +1,107 @@
+@import "var.less";
+
+// 页面根容器
+.page {
+  width: 100vw;
+  height: 100vh;
+  background-color: @bg;
+  flex-direction: column;
+}
+
+// 按钮基类
+.btn {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  border-radius: 1.6667vw;
+  padding-left: 2.0833vw;
+  padding-right: 2.0833vw;
+}
+
+.btn:active {
+  opacity: 0.75;
+}
+
+// 主按钮（番茄红实底）
+.btn-main {
+  background-color: @accent;
+}
+
+// 幽灵按钮（描边）
+.btn-ghost {
+  background-color: transparent;
+  border-width: 1px;
+  border-color: @border;
+}
+
+// 危险按钮（暗红底）
+.btn-danger {
+  background-color: @accent-dark;
+}
+
+// 按钮文字
+.btn-text {
+  font-size: @fs-lg;
+  color: @text;
+}
+
+// 反色文字（放在主/危险按钮上）
+.btn-text-on {
+  font-size: @fs-lg;
+  color: @white;
+}
+
+// 全屏遮罩容器：v-if 替换式弹窗的外层（Weex 无 absolute/z-index，
+// 靠 v-if 条件渲染整个遮罩层实现覆盖）
+.modal-mask {
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.62);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+// 弹窗主体
+.modal-box {
+  width: 66.6667vw;
+  background-color: @surface;
+  border-width: 1px;
+  border-color: @border;
+  border-radius: 2.5vw;
+  padding-top: 3.3333vw;
+  padding-bottom: 3.3333vw;
+  padding-left: 3.3333vw;
+  padding-right: 3.3333vw;
+  flex-direction: column;
+}
+
+// Q 弹进入动画（挂 .modal-box）
+.anim-pop {
+  animation-name: pomoPopIn;
+  animation-duration: 260ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+// 淡入滑入动画
+.anim-fade {
+  animation-name: pomoFadeSlide;
+  animation-duration: 200ms;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards;
+}
+
+// Q 弹关键帧：0.86 → 1.04 → 1.0，回弹手感
+@keyframes pomoPopIn {
+  0% { opacity: 0; transform: scale(0.86); }
+  65% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+// 淡入 + 轻微上滑落定
+@keyframes pomoFadeSlide {
+  0% { opacity: 0; transform: translateY(10px); }
+  65% { opacity: 1; transform: translateY(-2px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
